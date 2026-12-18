@@ -66,7 +66,8 @@ var entering_seed := false
 func _ready() -> void:
 	randomize()
 	FONT = FontFile.new()
-	assert(FONT.load_dynamic_font("res://content/fonts/DejaVuSansMono.ttf") == OK, "Bundled font failed to load")
+	FONT.data = FileAccess.get_file_as_bytes("res://content/fonts/DejaVuSansMono.ttf")
+	assert(not FONT.data.is_empty(), "Bundled font failed to load")
 	get_window().title = "Glyphtomb"
 	get_window().focus_exited.connect(_on_focus_lost)
 	get_viewport().size_changed.connect(_reflow)
