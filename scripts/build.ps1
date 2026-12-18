@@ -7,8 +7,10 @@ try {
     $testsSucceeded = $?
     if (-not $testsSucceeded) { throw 'Test script did not complete successfully.' }
     New-Item -ItemType Directory -Force -Path 'build\windows' | Out-Null
-    & $Godot --headless --path . --export-release 'Windows Desktop' 'build/windows/Glyphtomb.exe'
+    & $Godot --verbose --headless --path . --export-release 'Windows Desktop' 'build/windows/Glyphtomb.exe'
     $exportSucceeded = $?
+    Write-Output "Godot export success flag: $exportSucceeded; exit code: $LASTEXITCODE"
+    Get-ChildItem 'build\windows' -ErrorAction SilentlyContinue | Select-Object Name, Length | Format-Table | Out-String | Write-Output
     if (-not $exportSucceeded -or -not (Test-Path 'build\windows\Glyphtomb.exe')) { throw 'Windows export failed.' }
     & $Godot --headless --path . --quit-after 2 --editor
     $smokeSucceeded = $?
