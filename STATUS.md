@@ -7,8 +7,9 @@ Updated: 2026-12-18
 - Project: Godot 4.7.2 stable, Compatibility renderer, GDScript, one custom-drawn `Node2D` glyph grid.
 - Local revision: see `git rev-parse HEAD` after committing.
 - State: early playable alpha vertical slice. Not a complete game and not ready to describe as stable.
-- Verified on this Cloud Linux environment: project parses, headless scene starts, 50 game-logic assertions pass, and a live desktop run showed the title, generated hamlet, player movement, an NPC interaction, and pause overlay.
-- Not verified here: Windows x64 export, installer execution, portable package, Windows install/upgrade/uninstall, offline play on Windows, i7-1065G7 performance, long-session stability, or a public release asset.
+- Verified on this Cloud Linux environment: project parses, the headless scene starts, 58 game-logic assertions pass, and a live desktop run showed the title, generated hamlet, player movement, an NPC interaction, and pause overlay.
+- Windows status: GitHub Actions has repeatedly passed the project checks but Godot's export command returned without creating `build/windows/Glyphtomb.exe`. Latest observed run: [50308168600](https://github.com/441loehex/Glyphtomb/actions/runs/50308168600). No Windows executable, installer, portable package, or GitHub prerelease has been produced.
+- Not verified: Windows install/upgrade/uninstall, offline play on Windows, i7-1065G7 performance, long-session stability, or a public release asset.
 
 ## Implemented systems
 
@@ -22,12 +23,12 @@ Updated: 2026-12-18
 
 The current maps are small and generated from six palette regions, but the history, settlements, quests, NPC simulation, and distant-world generation are shallow. The game has one short mystery, very few enemies and objects, no complete inventory/equipment rules, no substantial faction/economy model, no reusable interaction registry, no extensive crafting or spell system, and no mature streaming or broad exploration loop. The candidate glyph audit has 1,608 accepted codepoints and 1,559 distinct Pillow masks, but role assignment, exact Godot mask reconstruction, Windows behavior, and visual recognition study remain incomplete. The grid renderer redraws the entire visible buffer and has no benchmark proving target-hardware performance. Only one visual capture has been reviewed.
 
-The real Windows installer and portable package are delegated to the checked-in Windows workflow. An action run is not evidence that a package installs correctly on a clean Windows machine. This alpha remains prerelease until those flows and the missing game requirements are materially expanded and tested.
+The Windows packaging scripts and workflow are checked in, but the workflow is currently blocked because export creates no executable. An action run is not evidence that a package installs correctly on a clean Windows machine. This alpha remains unreleased until that export issue, the installation flows, and the missing game requirements are materially addressed and tested.
 
 ## Next concrete work
 
 1. Assign semantic roles to audited glyphs and test mask reconstruction in the Godot renderer.
-2. Verify export preset compatibility against the pinned Windows Godot template in GitHub Actions.
+2. Diagnose why Godot exits the Windows export command without creating the requested executable in GitHub Actions.
 3. Add fixture-driven world topology and quest reachability tests; correct remaining soft-locks.
 4. Expand persistence/visibility tests and the generated world systems; review fresh game captures at native 720p and 1080p.
 5. Test Windows installer/portable release on a clean ordinary-user Windows host before considering a stable tag.

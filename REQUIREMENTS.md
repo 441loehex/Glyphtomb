@@ -15,8 +15,8 @@ Status: `PASS` means only the narrow feature described in the evidence column pa
 | NPC society, trade, combat | PARTIAL | Nearby interactions, simple shop, turn combat and enemy intent; no full schedules, social simulation, or broad item balance |
 | Save, resume, permanent death | PARTIAL | Typed binary payload, SHA-256, temporary file and backup, death marker; crash-injection and broader corruption campaign not run |
 | Accessible display settings | PARTIAL | Persistent high-contrast toggle; no color-blind simulation suite, rebinding, true font-density presets, or reduced-flash setting |
-| Windows executable export | NOT RUN | Template absent on Cloud; Windows workflow configured but not observed successful |
-| Offline Windows installer and portable ZIP | NOT RUN | Build scripts and Inno Setup recipe exist; no Windows package produced here |
+| Windows executable export | FAIL | GitHub Actions validated Godot and passed all 58 game checks, but the export command returned without creating the requested executable; see [latest run](https://github.com/441loehex/Glyphtomb/actions/runs/50308168600) |
+| Offline Windows installer and portable ZIP | NOT RUN | Build scripts and Inno Setup recipe exist; the export failure prevented either package from being produced |
 | Windows install/upgrade/uninstall/offline test | NOT RUN | No clean Windows host available in this task |
 | Performance and soak benchmarks | NOT RUN | No target Windows hardware or representative workload benchmark |
 | Complete requested research and source/license review | PARTIAL | Selected primary sources and exact included font/tool license recorded in `docs/SOURCES.md`; broader references pending |
