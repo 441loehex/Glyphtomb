@@ -40,5 +40,5 @@ if (-not $SkipTemplates) {
     Remove-Item -Recurse -Force $expanded
 }
 
-& $godot --version
-if ($LASTEXITCODE -ne 0) { throw 'Godot bootstrap validation failed.' }
+$reportedVersion = (& $godot --version | Out-String).Trim()
+if ($reportedVersion -notlike '4.7.2*') { throw "Godot bootstrap validation failed; expected 4.7.2, got '$reportedVersion'." }
