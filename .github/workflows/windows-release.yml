@@ -39,7 +39,8 @@ jobs:
         shell: pwsh
         run: |
           & ./build/windows/Glyphtomb.exe --headless --quit-after 2
-          if ($LASTEXITCODE -ne 0) { throw "Exported game smoke test failed ($LASTEXITCODE)." }
+          $smokeSucceeded = $?
+          if (-not $smokeSucceeded) { throw 'Exported game smoke test failed.' }
 
       - name: Upload Windows packages
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
