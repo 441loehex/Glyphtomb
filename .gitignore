@@ -1,0 +1,10 @@
+.godot/
+build/
+tools/
+*.tmp
+*.bak
+*.sav
+*.log
+
+__pycache__/
+*.py[cod]

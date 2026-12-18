@@ -1,0 +1,19 @@
+{
+  "capture_file": "docs/evidence/vertical-slice-paused.png",
+  "capture_sha256": "bb75c39f29670e38a191fda6e6446d610f944947376e0c2305bc42145344618e",
+  "capture_window_pixels": [
+    1180,
+    812
+  ],
+  "build": "Godot 4.7.2 stable; working tree before commit",
+  "seed": 81004822,
+  "camera": "surface hamlet, player-centered cell view",
+  "region": "Mosswood hamlet",
+  "z_level": 0,
+  "world_action_count": 3,
+  "density": "font size 16; bundled DejaVu Sans Mono; renderer grid",
+  "font_sha256": "54bf827eb99404e8f430c330ad30f063334f637eba0109b6a18d4f566a8e9dd8",
+  "palette": "default full color",
+  "scene": "live Linux desktop run after movement and Rowan conversation; pause overlay open",
+  "status": "Observed in game. Not a Windows build, mockup, or performance capture."
+}
