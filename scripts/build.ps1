@@ -10,7 +10,8 @@ try {
     & $Godot --verbose --headless --path . --export-release 'Windows Desktop' 'build/windows/Glyphtomb.exe'
     $exportSucceeded = $?
     Write-Output "Godot export success flag: $exportSucceeded; exit code: $LASTEXITCODE"
-    Get-ChildItem 'build\windows' -ErrorAction SilentlyContinue | Select-Object Name, Length | Format-Table | Out-String | Write-Output
+    Write-Output "Export working directory: $((Get-Location).Path)"
+    Get-ChildItem -Path . -Recurse -Filter 'Glyphtomb.exe' -ErrorAction SilentlyContinue | Select-Object FullName, Length | Format-Table | Out-String | Write-Output
     if (-not $exportSucceeded -or -not (Test-Path 'build\windows\Glyphtomb.exe')) { throw 'Windows export failed.' }
     & $Godot --headless --path . --quit-after 2 --editor
     $smokeSucceeded = $?
