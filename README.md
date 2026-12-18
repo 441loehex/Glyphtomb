@@ -34,6 +34,7 @@ Begin a new life from the title screen. A different seed changes terrain and sma
 The checked-in project targets Godot 4.7.2 stable. Open `project.godot` in Godot 4.7.2 or run:
 
 ```sh
+godot4 --headless --path . --import
 godot4 --headless --path . --editor --quit
 godot4 --headless --path . --quit-after 1800 --script tests/test_runner.gd
 ```

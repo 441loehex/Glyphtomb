@@ -3,6 +3,9 @@ $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Push-Location $root
 try {
+    & $Godot --headless --path . --import
+    $importsSucceeded = $?
+    if (-not $importsSucceeded) { throw 'Godot resource import failed.' }
     & $Godot --headless --path . --editor --quit
     $projectCheckSucceeded = $?
     if (-not $projectCheckSucceeded) { throw 'Godot project validation failed.' }

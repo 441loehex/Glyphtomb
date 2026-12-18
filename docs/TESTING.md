@@ -5,6 +5,7 @@
 Godot: 4.7.2 stable official build.
 
 ```sh
+godot4 --headless --path . --import
 godot4 --headless --path . --editor --quit
 godot4 --headless --path . --quit-after 1800 --script tests/test_runner.gd
 ```
