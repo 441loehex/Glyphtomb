@@ -1,6 +1,6 @@
 extends Node2D
 
-const FONT = preload("res://content/fonts/DejaVuSansMono.ttf")
+var FONT: FontFile
 const FONT_SIZE := 16
 const WORLD_W := 112
 const WORLD_H := 80
@@ -65,6 +65,8 @@ var entering_seed := false
 
 func _ready() -> void:
 	randomize()
+	FONT = FontFile.new()
+	assert(FONT.load_dynamic_font("res://content/fonts/DejaVuSansMono.ttf") == OK, "Bundled font failed to load")
 	get_window().title = "Glyphtomb"
 	get_window().focus_exited.connect(_on_focus_lost)
 	get_viewport().size_changed.connect(_reflow)
